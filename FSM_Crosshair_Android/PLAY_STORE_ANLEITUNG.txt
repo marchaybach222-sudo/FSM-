@@ -1,0 +1,20 @@
+GOOGLE PLAY STORE - Schritte
+
+1. Entwicklerkonto bei Google Play anlegen (einmalig 25 USD, Identitaetspruefung noetig).
+2. Signierschluessel erzeugen (am PC, Java noetig) und SICHER aufbewahren - geht er verloren, kannst du die App nie mehr aktualisieren:
+   keytool -genkeypair -v -keystore release.jks -alias fsm -keyalg RSA -keysize 2048 -validity 10000
+   Danach in Base64 umwandeln (Windows):  certutil -encode release.jks release.b64
+   (Die Zeilen BEGIN/END CERTIFICATE aus der Datei entfernen.)
+3. Bei GitHub unter Settings > Secrets > Actions anlegen:
+   KEYSTORE_BASE64 (Inhalt von release.b64), KEYSTORE_PASSWORD, KEY_ALIAS (fsm), KEY_PASSWORD
+4. Actions neu starten: es entsteht app-release.aab unter Artifacts.
+5. In der Play Console eine neue App anlegen und die .aab hochladen. Du brauchst:
+   - Datenschutzerklaerung als Link (Vorlage: PRIVACY.md, z.B. ueber GitHub Pages veroeffentlichen)
+   - Store-Eintrag: Name, Kurz-/Langbeschreibung, Icon 512x512, Feature-Grafik 1024x500, mind. 2 Screenshots
+   - Inhaltsfreigabe, Zielgruppe, Data-Safety-Formular (die App sammelt keine Daten)
+   - Erklaerung zur Berechtigung "Ueber anderen Apps einblenden" und zum Vordergrunddienst (Zweck: Crosshair-Overlay anzeigen)
+   - Bei neuen privaten Entwicklerkonten: Geschlossener Test mit mindestens 12 Testern ueber 14 Tage, bevor die Produktion freigegeben wird (Regel kann sich aendern, in der Play Console pruefen)
+6. App zur Pruefung einreichen.
+
+APPLE APP STORE
+Die Android-App kann nicht fuer iOS uebernommen werden. iOS erlaubt keine Overlays ueber anderen Apps, und es braucht eine eigene Swift-App, einen Mac (oder Mac-Cloud-Build) und das Apple Developer Program (99 USD/Jahr).
